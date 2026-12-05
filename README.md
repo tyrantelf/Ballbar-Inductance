@@ -1,5 +1,8 @@
 # Ballbar Alt (`111.30 mm` Wireless `LDC1612` + `ESP32-S3` Telescoping Ballbar)
 
+> [!WARNING]
+> This project is still highly under development AND mostly created using AI. I would _highly_ recommend you avoid treating it as a real piece of hardware until I finish building one and verify its capabilities.
+
 Open-hardware mechanical CAD, KiCad 10 4-layer electronics, and interactive 3D assembly viewer for a **`111.30 mm`** nominal ball-center-to-ball-center telescoping CNC ballbar (`±1.75 mm` mechanical stroke, `Ø16.0 mm` OD).
 
 ## Architecture Overview
