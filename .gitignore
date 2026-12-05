@@ -1,0 +1,24 @@
+# Dependencies & Python caches
+node_modules/
+__pycache__/
+*.py[cod]
+viewer/.bundle.tmp.js
+
+# KiCad local state, lock files, backups & internal history snapshot repo
+kicad/**/.history/
+*.lck
+~*.lck
+*.kicad_prl
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+fp-info-cache
+
+# Redundant / reproducible build outputs
+kicad/ballbar_alt/manufacturing/gerbers/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

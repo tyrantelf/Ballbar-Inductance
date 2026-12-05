@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>111.3 mm Straddle-Bearing Wireless Ballbar — 3D CAD Viewer</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">BALLBAR 111</div>
+        <div class="brand-text">
+          <h1>111.3 mm Straddle-Bearing Wireless Ballbar (LDC1612 + ESP32-S3)</h1>
+          <p>Ø12.70 mm Dual Balls · ±1.50 mm Linear (±1.75 mm Stops) · 44×12 mm KiCad PCB + 501025 LiPo + USB-C</p>
+        </div>
+      </div>
+
+      <div class="toolbar-groups">
+        <div class="btn-group" id="view-modes" role="group" aria-label="Section View Modes">
+          <button class="btn" data-mode="full" title="Show complete exterior">Full</button>
+          <button class="btn active" data-mode="half-cutaway" title="Cut stationary outer shells open to reveal moving shaft, coils, unified PCB &amp; LiPo">Half Cutaway</button>
+          <button class="btn" data-mode="full-slice" title="Slice all parts down the centerline">Full Slice</button>
+          <button class="btn" data-mode="xray" title="Make outer carbon fiber tube, G10 radome, and ferrite shield semi-transparent">X-Ray Tube</button>
+        </div>
+
+        <div class="btn-group" id="camera-presets" role="group" aria-label="Camera Presets">
+          <button class="btn" data-cam="iso">Iso</button>
+          <button class="btn" data-cam="front-cut">Front Cut</button>
+          <button class="btn" data-cam="top">Top</button>
+          <button class="btn" data-cam="coils">Bobbin &amp; Coils</button>
+          <button class="btn" data-cam="stop">Anti-Rot Stop</button>
+          <button class="btn" data-cam="unified">Unified PCB &amp; LiPo</button>
+          <button class="btn" data-cam="esp32">USB-C &amp; ESP32</button>
+          <button class="btn" data-cam="reset">Reset</button>
+        </div>
+
+        <button class="btn toggle-btn active" id="toggle-ruler" title="Toggle millimeter Z-axis ruler">Z Ruler</button>
+      </div>
+    </header>
+
+    <!-- LEFT PANEL: PARTS TREE & INSPECTOR -->
+    <aside class="panel panel-left" id="panel-left">
+      <div class="panel-header">
+        <span>Assembly Tree &amp; Inspector</span>
+        <div class="panel-actions">
+          <button class="mini-btn" id="show-all-btn" title="Show all parts">All</button>
+          <button class="mini-btn" id="collapse-left-btn" title="Collapse panel">◀</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div id="parts-tree" class="parts-tree"></div>
+
+        <div class="inspector-card" id="inspector-card">
+          <div class="inspector-title" id="insp-name">Click any part in 3D or tree</div>
+          <div class="inspector-meta" id="insp-meta">
+            <span>Select a component to inspect exact OD/ID, axial z span, material, and design notes.</span>
+          </div>
+          <p class="inspector-notes" id="insp-notes"></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: STROKE SIMULATOR, TELEMETRY, EXPLODE & DOWNLOADS -->
+    <aside class="panel panel-right" id="panel-right">
+      <div class="panel-header">
+        <span>Simulation &amp; CAD Export</span>
+        <button class="mini-btn" id="collapse-right-btn" title="Collapse panel">▶</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- Stroke Simulator -->
+        <section class="card-block">
+          <div class="block-head">
+            <span class="block-title">Rod Stroke Simulator</span>
+            <span class="mono readout-pill" id="stroke-val">+0.00 mm</span>
+          </div>
+          <input type="range" id="stroke-slider" min="-1.75" max="1.75" step="0.01" value="0.00" />
+          <div class="snap-row">
+            <button class="snap-btn" data-stroke="-1.75">-1.75</button>
+            <button class="snap-btn" data-stroke="-1.50">-1.50</button>
+            <button class="snap-btn active" data-stroke="0.00">0.00</button>
+            <button class="snap-btn" data-stroke="1.50">+1.50</button>
+            <button class="snap-btn" data-stroke="1.75">+1.75</button>
+            <button class="play-btn" id="play-stroke-btn">▶ Sweep</button>
+          </div>
+          <div class="length-row mono">
+            <span>Ball-to-Ball Length:</span>
+            <strong id="ball-length-val">111.30 mm</strong>
+          </div>
+          <div class="status-line" id="stroke-status">Centered · Within ±1.50 mm linear stroke</div>
+        </section>
+
+        <!-- Live LDC1612 Telemetry -->
+        <section class="card-block">
+          <div class="block-head">
+            <span class="block-title">Live LDC1612 Telemetry</span>
+            <span class="mono text-muted">40 MHz CLKIN</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="tel-box ch0">
+              <div class="tel-label">Coil 0 (1.0 nF)</div>
+              <div class="tel-main mono" id="tel-f0">862.9 kHz</div>
+              <div class="tel-sub mono" id="tel-l0">34.0 µH · Ov 6.50 mm</div>
+            </div>
+            <div class="tel-box ch1">
+              <div class="tel-label">Coil 1 (2.2 nF)</div>
+              <div class="tel-main mono" id="tel-f1">581.8 kHz</div>
+              <div class="tel-sub mono" id="tel-l1">34.0 µH · Ov 6.50 mm</div>
+            </div>
+          </div>
+          <div class="tel-footer mono">
+            <span>Δu: <strong id="tel-du">+0.0000</strong></span>
+            <span>Sens: <strong id="tel-sens">7.4 ppm / 0.1µm</strong></span>
+          </div>
+          <div class="esp-badge mono">ESP32-S3FH4R2 · TMP112 · I²C 400 kHz → BLE 5.0 / Wi-Fi</div>
+        </section>
+
+        <!-- Exploded View -->
+        <section class="card-block">
+          <div class="block-head">
+            <span class="block-title">Exploded View</span>
+            <span class="mono readout-pill" id="explode-val">0%</span>
+          </div>
+          <input type="range" id="explode-slider" min="0" max="100" step="1" value="0" />
+        </section>
+
+        <!-- CAD Downloads -->
+        <section class="card-block">
+          <div class="block-head">
+            <span class="block-title">CAD Files (mm)</span>
+            <span class="mono text-muted">GLB &amp; STL</span>
+          </div>
+          <div class="dl-list">
+            <a class="dl-link primary" href="../models/ldc1612_sensor_assembly.glb" download>Mechanical Assembly (.glb)</a>
+            <a class="dl-link primary" href="../models/ballbar_alt_pcb.glb" download>Actual KiCad PCB (.glb)</a>
+            <a class="dl-link" href="../models/parts/coil_bobbin.stl" download>Coil Bobbin (.stl)</a>
+            <a class="dl-link" href="../models/parts/front_bushing.stl" download>Front Straddle Bushing (.stl)</a>
+            <a class="dl-link" href="../models/parts/rear_bushing_slotted.stl" download>Rear Slotted Bushing (.stl)</a>
+            <a class="dl-link" href="../models/parts/delrin_stop_collar.stl" download>Delrin Stop Collar (.stl)</a>
+            <a class="dl-link" href="../models/parts/front_end_cap.stl" download>Front End Cap (.stl)</a>
+            <a class="dl-link" href="../models/parts/rf_radome_sleeve.stl" download>RF Radome Sleeve (.stl)</a>
+            <a class="dl-link" href="../models/parts/battery_tray.stl" download>Battery + PCB Tray (.stl)</a>
+            <a class="dl-link" href="../models/parts/rear_end_cap.stl" download>Rear Ball End Cap (.stl)</a>
+            <a class="dl-link" href="../models/parts/full_assembly.stl" download>Full Assembly (.stl)</a>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <p id="loading-text">Loading 3D Sensor Assembly (GLB)…</p>
+    </div>
+
+    <!-- BOTTOM HINT -->
+    <div class="hint-pill">Left-drag: Orbit · Right-drag: Pan · Scroll: Zoom · Click part: Inspect</div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

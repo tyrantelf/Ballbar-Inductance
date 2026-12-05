@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ballbar_alt")(type "KiCad")(uri "${KIPRJMOD}/ballbar_alt.pretty")(options "")(descr "Project custom footprints for ballbar_alt"))
+)
