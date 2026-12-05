@@ -5,6 +5,22 @@
 
 Open-hardware mechanical CAD, KiCad 10 4-layer electronics, and interactive 3D assembly viewer for a **`111.30 mm`** nominal ball-center-to-ball-center telescoping CNC ballbar (`±1.75 mm` mechanical stroke, `Ø16.0 mm` OD).
 
+## Visual Overview
+
+### Assembled Device (Exterior)
+![Assembled Ballbar Exterior](docs/images/device_full.png)
+
+### Internal Cutaway (Coils, Target, Bushings, PCB & LiPo)
+![Ballbar Half-Cutaway](docs/images/device_cutaway.png)
+
+### Unified 4-Layer PCB (3D Render)
+![Unified 4-Layer PCB 3D Render](docs/images/pcb_render.png)
+
+### PCB Layout & Functional Diagram
+![PCB Layout and Block Diagram](docs/images/pcb_diagram.svg)
+
+See also: [Full KiCad Schematic (SVG)](docs/images/pcb_schematic.svg)
+
 ## Architecture Overview
 
 - **Sensing Core:** Dual-coaxial differential coils (`2 × 27` turns `30 AWG`) driven by an **`LDC1612DNTR`** + `40 MHz` CMOS oscillator (`Ch0 = 1 nF C0G`, `Ch1 = 2 nF C0G` frequency separation) tracking a `Ø8.0 × 6.0 × 12.0 mm` `C110` copper target sleeve bonded to a `Ø6.00 mm` `ZrO₂` ceramic rod.
@@ -20,6 +36,7 @@ Open-hardware mechanical CAD, KiCad 10 4-layer electronics, and interactive 3D a
 | `models/parts/` | Printable/machinable mechanical STLs and `full_assembly.stl`. |
 | `models/flexure/` | Drop-in `6.00 mm` MSLA/SLA resin counter-wound spiral flexure cartridge STLs (`0.45 mm` nominal, `0.35 mm` soft, `1.40 mm` spacers, `6.00 mm` preview, bench test jig). |
 | `models/*.glb` & `viewer/` | Pre-built glTF 2.0 assembly + PCB models and interactive Three.js CAD viewer (vendored Three.js included). |
+| `docs/images/` | Device exterior & cutaway renders, PCB 3D render, annotated PCB architecture diagram, and schematic SVG. |
 | `ldc1612_sensor_viewer.html` | Self-contained offline single-file 3D HTML viewer (open directly in any browser without a server). |
 
 ## Quick Commands

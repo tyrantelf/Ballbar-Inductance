@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <pattern id="keepout-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ef4444" stroke-opacity="0.32" stroke-width="2" />
+    </pattern>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#334155" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#d97706" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="540" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">Unified 4-Layer PCB Layout &amp; Functional Architecture (44.0 × 12.0 × 1.0 mm)</text>
+  <text x="1172" y="34" text-anchor="end" font-size="13" font-weight="600" fill="#475569">63 Populated Top-Side Parts · 33 BOM Lines</text>
+  <line x1="72.0" y1="48" x2="1128.0" y2="48" stroke="#64748b" stroke-width="1.2" />
+  <line x1="72.0" y1="43" x2="72.0" y2="53" stroke="#64748b" stroke-width="1.2" />
+  <line x1="1128.0" y1="43" x2="1128.0" y2="53" stroke="#64748b" stroke-width="1.2" />
+  <rect x="542.0" y="38" width="116" height="18" fill="#f8fafc" />
+  <text x="600.0" y="52" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">44.0 mm</text>
+  <line x1="48" y1="62.0" x2="48" y2="350.0" stroke="#64748b" stroke-width="1.2" />
+  <line x1="43" y1="62.0" x2="53" y2="62.0" stroke="#64748b" stroke-width="1.2" />
+  <line x1="43" y1="350.0" x2="53" y2="350.0" stroke="#64748b" stroke-width="1.2" />
+  <text x="36" y="206.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 36 206.0)">12.0 mm</text>
+  <rect x="72.0" y="62.0" width="1056.0" height="288.0" rx="4" fill="#143d2b" stroke="#0f172a" stroke-width="2" />
+  <rect x="72.0" y="62.0" width="252.0" height="288.0" fill="#38bdf8" fill-opacity="0.10" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="4 3" />
+  <rect x="324.0" y="62.0" width="463.2" height="288.0" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-opacity="0.45" stroke-dasharray="4 3" />
+  <rect x="787.2" y="62.0" width="340.8" height="288.0" fill="#a78bfa" fill-opacity="0.08" stroke="#a78bfa" stroke-opacity="0.45" stroke-dasharray="4 3" />
+  <rect x="931.2" y="62.0" width="196.8" height="76.8" fill="url(#keepout-hatch)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3" />
+  <rect x="251.3" y="128.7" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="479.8" y="318.1" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="206.4" y="72.3" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="591.4" y="114.3" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="401.5" y="231.2" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="265.9" y="279.7" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="524.9" y="281.1" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="135.4" y="125.4" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="137.5" y="72.1" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1083.6" y="267.9" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="161.8" y="288.6" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="161.8" y="72.6" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="657.6" y="206.0" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="206.4" y="100.4" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="401.5" y="186.1" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="251.3" y="100.4" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="837.8" y="70.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="884.6" y="95.8" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1083.6" y="143.8" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="435.4" y="280.4" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1039.9" y="143.8" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="680.6" y="206.0" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="727.0" y="206.5" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="860.6" y="70.6" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="820.6" y="298.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="251.3" y="72.3" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="401.5" y="276.3" width="15.4" height="37.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1041.4" y="297.0" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="930.0" y="70.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="820.6" y="206.5" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="545.8" y="111.4" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="628.6" y="70.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="434.9" y="325.5" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="161.3" y="128.7" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="161.8" y="100.6" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="401.8" y="70.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="820.6" y="251.6" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1039.9" y="267.9" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="134.9" y="226.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="703.9" y="206.5" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="479.8" y="281.4" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="1096.6" y="90.6" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="82.8" y="84.8" width="36.0" height="72.0" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="206.4" y="128.7" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="910.6" y="122.2" width="36.5" height="14.9" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="434.9" y="302.7" width="37.4" height="15.4" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="82.8" y="255.2" width="36.0" height="72.0" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <rect x="134.9" y="274.2" width="14.9" height="36.5" rx="1.5" fill="#94a3b8" fill-opacity="0.45" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="0.7" />
+  <line x1="904.8" y1="116.0" x2="891.4" y2="103.3" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="1000.1" y1="165.2" x2="1000.1" y2="149.6" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="891.4" y1="103.3" x2="890.6" y2="80.7" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="1000.1" y1="149.6" x2="904.8" y2="149.6" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="904.8" y1="149.6" x2="904.8" y2="116.0" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="937.4" y1="76.9" x2="957.6" y2="76.4" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="915.1" y1="80.7" x2="937.4" y2="76.9" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" />
+  <rect x="82.8" y="84.8" width="36.0" height="72.0" rx="3" fill="#ca8a04" stroke="#fef08a" stroke-width="1.3" />
+  <text x="100.8" y="124.8" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">J1</text>
+  <rect x="82.8" y="255.2" width="36.0" height="72.0" rx="3" fill="#ca8a04" stroke="#fef08a" stroke-width="1.3" />
+  <text x="100.8" y="295.2" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">J2</text>
+  <rect x="363.0" y="167.0" width="42.0" height="78.0" rx="3" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 2" />
+  <rect x="189.0" y="79.4" width="78.0" height="42.0" rx="3" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 2" />
+  <rect x="189.0" y="290.6" width="78.0" height="42.0" rx="3" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 2" />
+  <circle cx="852.0" cy="315.2" r="11" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 2" />
+  <circle cx="913.2" cy="315.2" r="11" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 2" />
+  <circle cx="962.4" cy="315.2" r="11" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 2" />
+  <circle cx="1024.8" cy="315.2" r="11" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3 2" />
+  <rect x="172.8" y="158.0" width="96.0" height="96.0" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="220.8" y="203.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U1</text>
+  <text x="220.8" y="217.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">LDC1612</text>
+  <rect x="196.8" y="273.2" width="48.0" height="60.0" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="220.8" y="307.2" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Y1 40M</text>
+  <rect x="307.2" y="94.4" width="69.6" height="38.4" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="342.0" y="110.6" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U2</text>
+  <text x="342.0" y="124.6" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">LR4054</text>
+  <rect x="306.0" y="183.2" width="69.6" height="33.6" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="340.8" y="204.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Q1</text>
+  <rect x="306.0" y="276.8" width="69.6" height="33.6" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="340.8" y="297.6" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Q2</text>
+  <rect x="450.0" y="81.2" width="67.2" height="38.4" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="483.6" y="104.4" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">D1</text>
+  <rect x="557.3" y="75.2" width="38.4" height="19.2" rx="3" fill="#dc2626" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="576.5" y="88.8" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">D2</text>
+  <rect x="537.6" y="311.6" width="38.4" height="19.2" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4" />
+  <text x="556.8" y="325.2" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">D3</text>
+  <rect x="433.2" y="143.6" width="213.6" height="124.8" rx="3" fill="#64748b" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="540.0" y="210.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">J3 USB-C</text>
+  <rect x="674.9" y="263.6" width="38.4" height="69.6" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="694.1" y="302.4" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U4</text>
+  <rect x="693.6" y="95.6" width="100.8" height="76.8" rx="3" fill="#d97706" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="744.0" y="138.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">SW1 BOOT</text>
+  <rect x="756.7" y="263.6" width="38.4" height="69.6" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="775.9" y="302.4" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U3 LDO</text>
+  <rect x="853.7" y="164.0" width="168.0" height="168.0" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="937.7" y="238.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U5</text>
+  <text x="937.7" y="252.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">ESP32-S3</text>
+  <text x="937.7" y="266.0" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">FH4R2</text>
+  <rect x="1050.5" y="174.8" width="60.0" height="76.8" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="1080.5" y="217.2" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Y2 40M</text>
+  <rect x="1076.4" y="297.2" width="28.8" height="38.4" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="1090.8" y="320.4" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">U6</text>
+  <rect x="890.9" y="74.7" width="24.0" height="12.0" rx="3" fill="#0284c7" stroke="#94a3b8" stroke-width="1.4" />
+  <rect x="1005.6" y="70.4" width="76.8" height="38.4" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4" />
+  <text x="1044.0" y="93.6" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ANT1</text>
+  <rect x="389.8" y="136.9" width="38.4" height="19.2" rx="3" fill="#a16207" stroke="#94a3b8" stroke-width="1.4" />
+  <rect x="771.6" y="205.5" width="19.2" height="38.4" rx="3" fill="#a16207" stroke="#94a3b8" stroke-width="1.4" />
+  <rect x="850.6" y="122.2" width="38.4" height="19.2" rx="3" fill="#a16207" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="198.0" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Zone 1: LDC1612 Sensing Front-End</text>
+  <text x="555.6" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Zone 2: 5 V USB-C · Charger · Power Path · BOOT</text>
+  <text x="957.6" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">Zone 3: ESP32-S3 · Temp · RF &amp; ANT1 Keepout</text>
+  <text x="120.0" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">J1/J2: Ch0/Ch1 Coils</text>
+  <text x="292.8" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">J5/J6 (B.Cu): Ext NTC</text>
+  <text x="468.0" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">J4 (B.Cu): 501025 LiPo</text>
+  <text x="652.8" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">U4: USBLC6 ESD</text>
+  <text x="852.0" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">L1/C21/C22: 50 Ω RF</text>
+  <text x="1022.4" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">TP1–TP4 (B.Cu): UART · U6 TMP112</text>
+  <line x1="28" y1="402" x2="1172" y2="402" stroke="#cbd5e1" stroke-width="1" />
+  <text x="28" y="422" font-size="13" font-weight="700" fill="#0f172a">Signal &amp; Power Architecture</text>
+  <rect x="28" y="432" width="168" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="112.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Dual Coils (J1, J2)</text>
+  <text x="112.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">Ch0: 1 nF · Ch1: 2 nF</text>
+  <rect x="224" y="432" width="178" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+  <text x="313.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">LDC1612DNTR (U1)</text>
+  <text x="313.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">28-bit · 40 MHz Osc (Y1)</text>
+  <rect x="430" y="432" width="200" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="530.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">ESP32-S3FH4R2 (U5)</text>
+  <text x="530.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">40 MHz Xtal (Y2) · SW1 BOOT</text>
+  <rect x="658" y="432" width="164" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="740.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">50 Ω RF Feed + Pi</text>
+  <text x="740.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">L1 (0 Ω) · C21/C22/C28</text>
+  <rect x="850" y="432" width="148" height="44" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="924.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2.4 GHz Chip Ant</text>
+  <text x="924.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">ANT1 (Keepout Clear)</text>
+  <rect x="1024" y="432" width="148" height="44" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" />
+  <text x="1098.0" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">TMP112 + UART Pads</text>
+  <text x="1098.0" y="466" text-anchor="middle" font-size="10.5" fill="#334155">U6 I²C · TP1–TP4 (B.Cu)</text>
+  <line x1="196" y1="454" x2="224" y2="454" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arr-dark)" />
+  <line x1="402" y1="454" x2="430" y2="454" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)" />
+  <text x="416.0" y="448" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">I²C</text>
+  <line x1="630" y1="454" x2="658" y2="454" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)" />
+  <line x1="822" y1="454" x2="850" y2="454" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)" />
+  <rect x="28" y="488" width="602" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="42" y="510" font-size="11.5" font-weight="700" fill="#92400e">Power Path:</text>
+  <text x="122" y="510" font-size="11.5" fill="#451a03">USB-C (J3 + U4 ESD) / 501025 LiPo (J4) → LR4054A-T (U2) + Q1/Q2 → AP2112K-3.3 (U3)</text>
+  <rect x="646" y="488" width="526" height="36" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+  <text x="660" y="510" font-size="11.5" font-weight="700" fill="#0f172a">4-Layer Stackup:</text>
+  <text x="772" y="510" font-size="11.5" fill="#334155">L1 F.Cu (RF/Sig) · L2 In1.Cu (Solid GND) · L3 In2.Cu (+3V3) · L4 B.Cu</text>
+</svg>
