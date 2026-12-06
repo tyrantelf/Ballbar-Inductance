@@ -4,10 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // ---------------------------------------------------------------------------
-// Component Metadata & Design Specification (111.30 mm Straddle-Bearing Ballbar)
+// Component Metadata & Design Specification (124.30 mm Straddle-Bearing Ballbar)
 // ---------------------------------------------------------------------------
-const Z_CENTER = 41.15; // glTF X = z_mm - 41.15
-const NOMINAL_BALL_SPAN = 111.30;
+const Z_CENTER = 47.65; // glTF X = z_mm - 47.65
+const NOMINAL_BALL_SPAN = 124.30;
 const PCB_Z0 = 43.5;
 const PCB_Y0 = 1.20;
 
@@ -27,10 +27,10 @@ const PART_SPECS = {
     label: 'G10 RF Radome Sleeve',
     group: 'Housing & Straddle Bushings',
     swatch: '#5c8575',
-    dims: '16.0 OD × 14.0 ID × 35.5 mm',
-    zSpan: 'z = 53.0 .. 88.5 mm',
+    dims: '16.0 OD × 14.0 ID × 48.5 mm',
+    zSpan: 'z = 53.0 .. 101.5 mm',
     material: 'G10 Fiberglass (RF-Clear)',
-    notes: 'RF-transparent rear housing bonding into CF tube via stepped lap joint. Sealed shell with only the flush top USB-C charging port slot (z=63.0); D3 status LED shines through translucent G10.',
+    notes: 'RF-transparent rear housing bonding into CF tube via stepped lap joint, with +7.0 mm rear spacer keeping the metal rear cap 8.7 mm clear of ANT1.',
     shellClip: true,
     explode: [12, 22, 0],
   },
@@ -94,9 +94,9 @@ const PART_SPECS = {
     group: 'Housing & Straddle Bushings',
     swatch: '#aeb8c4',
     dims: '16.0 OD / Ø5.0 mm neck',
-    zSpan: 'z = 87.5 .. 92.3 mm',
+    zSpan: 'z = 100.5 .. 105.3 mm',
     material: '304 Stainless Steel',
-    notes: 'Seals the G10 radome rear end and carries the precision Ø5.0 mm kinematic-cup neck for the stationary rear tooling ball.',
+    notes: 'Seals the extended G10 radome rear end (+7.0 mm clear of ANT1) and carries the precision Ø5.0 mm kinematic-cup neck for the stationary rear tooling ball.',
     shellClip: true,
     explode: [24, 0, 0],
   },
@@ -105,9 +105,9 @@ const PART_SPECS = {
     group: 'Housing & Straddle Bushings',
     swatch: '#dce4ed',
     dims: 'Ø12.70 mm (1/2" Sphere)',
-    zSpan: 'Center z = +96.80 mm',
+    zSpan: 'Center z = +109.80 mm',
     material: 'Grade 5 Chrome Steel',
-    notes: 'Stationary rear ballbar reference sphere (L₀ = 111.30 mm nominal center-to-center to front ball) for magnetic kinematic sockets.',
+    notes: 'Stationary rear ballbar reference sphere (L₀ = 124.30 mm nominal center-to-center to front ball) for magnetic kinematic sockets.',
     shellClip: false,
     explode: [30, 0, 0],
   },
@@ -276,35 +276,46 @@ const PART_SPECS = {
   },
 
   pcb_actual: {
-    label: 'Actual KiCad 4-Layer PCB + All 59 Parts',
-    group: 'Unified PCB & 501025 LiPo',
+    label: 'Actual KiCad 4-Layer PCB + All 63 Parts',
+    group: 'Unified PCB & 401035 LiPo',
     swatch: '#166534',
-    dims: '12.0 × 1.0 × 44.0 mm',
-    zSpan: 'z = 43.5 .. 87.5 mm',
-    material: '4-Layer FR-4 + All 59 STEP Models',
-    notes: 'Direct KiCad 10 3D export (ballbar_alt_pcb.glb) with all 59 populated components: LDC1612DNTR (z=50.0), 40 MHz CMOS osc (z=49.6), GT-USB-7055AB vertical USB-C (z=63.0), SW1 tactile boot switch (z=71.85), ESP32-S3FH4R2 (z=80.1), TMP112 temp sensor (z=86.05), 2.4 GHz chip antenna (z=86.05), LR4054A-T charger, and LDO.',
+    dims: '12.0 × 1.0 × 50.0 mm',
+    zSpan: 'z = 43.5 .. 93.5 mm',
+    material: '4-Layer FR-4 + All 63 STEP Models',
+    notes: 'Direct KiCad 10 3D export (ballbar_alt_pcb.glb) with all 63 populated components: LDC1612DNTR (z=49.7), 40 MHz CMOS osc (z=49.8), GT-USB-7055AB vertical USB-C (z=63.0), TMP112AIDRLR temp sensor (z=53.4), ESP32-S3FH4R2 (z=76.7), SW1 tactile boot switch (z=90.0), 2.4 GHz chip antenna (z=90.0), LR4054A-T charger, and TLV75733PDRVR WSON-6 LDO.',
     shellClip: false,
     explode: [10, 6, 0],
   },
-  battery_501025: {
-    label: '501025 3.7V LiPo Pouch',
-    group: 'Unified PCB & 501025 LiPo',
+  battery_shield: {
+    label: '0.35 mm G10 LiPo Shield',
+    group: 'Unified PCB & 401035 LiPo',
+    swatch: '#4d7c6f',
+    dims: '0.35 × 10.0 × 36.0 mm',
+    zSpan: 'z = 44.0 .. 80.0 mm',
+    material: 'FR-4 / G10 Insulator Plate',
+    notes: 'Rigid 0.35 mm puncture and electrical insulator plate bonded above the 401035 LiPo pouch (>= 1.05 mm air gap below PCB B.Cu).',
+    shellClip: false,
+    explode: [10, -3, 0],
+  },
+  battery_401035: {
+    label: 'Protected 401035 3.7V LiPo Pouch',
+    group: 'Unified PCB & 401035 LiPo',
     swatch: '#b8c2cf',
-    dims: '5.0 × 10.0 × 25.0 mm (100 mAh)',
-    zSpan: 'z = 44.5 .. 69.5 mm',
-    material: 'Al-Laminated LiPo Cell',
-    notes: 'Compact 25 mm pouch cell stacked underneath the PCB inside the Delrin tray, clear of the ANT1 RF zone.',
+    dims: '4.0 × 10.0 × 35.0 mm (Protected)',
+    zSpan: 'z = 44.0 .. 79.0 mm',
+    material: 'Al-Laminated LiPo + PCM',
+    notes: 'Protected 35 mm pouch cell (~110-130 mAh) stacked inside the Delrin tray below the 0.35 mm G10 shield, >= 6 mm clear of the ANT1 RF zone.',
     shellClip: false,
     explode: [10, -8, 0],
   },
   battery_tray: {
     label: 'Delrin LiPo + PCB Tray',
-    group: 'Unified PCB & 501025 LiPo',
+    group: 'Unified PCB & 401035 LiPo',
     swatch: '#dcd5c3',
-    dims: '13.90 OD U-Tray (29.5 mm)',
-    zSpan: 'z = 44.5 .. 74.0 mm',
+    dims: '13.90 OD U-Tray (36.0 mm)',
+    zSpan: 'z = 44.0 .. 80.0 mm',
     material: 'Delrin (POM)',
-    notes: 'Cradles the 501025 LiPo cell inside the 14.0 mm bore while top rails support the 44 mm PCB beneath J3 USB-C and SW1.',
+    notes: 'Cradles the protected 401035 LiPo cell and G10 shield inside the 14.0 mm bore while top rails support the 50 mm PCB beneath J3 USB-C.',
     shellClip: true,
     explode: [10, -16, 0],
   },
@@ -364,7 +375,7 @@ function createZRuler() {
   const yBase = -14.5;
   const lineGeo = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(-22 - Z_CENTER, yBase, 0),
-    new THREE.Vector3(104 - Z_CENTER, yBase, 0),
+    new THREE.Vector3(110 - Z_CENTER, yBase, 0),
   ]);
   grp.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x475569 })));
 
@@ -376,10 +387,9 @@ function createZRuler() {
     { z: 39, label: '39 Pin', dy: 0 },
     { z: 50, label: '50 LDC', dy: -3.4 },
     { z: 63, label: '63 USB-C', dy: 0 },
-    { z: 71.85, label: '71.8 SW1', dy: -3.4 },
-    { z: 80.1, label: '80 ESP32', dy: 0 },
-    { z: 86.05, label: '86 ANT1', dy: -3.4 },
-    { z: 96.8, label: '96.8 Ball', dy: 0 },
+    { z: 76.65, label: '76.7 ESP32', dy: -3.4 },
+    { z: 90.0, label: '90 ANT1/SW1', dy: 0 },
+    { z: 102.8, label: '102.8 Ball', dy: -3.4 },
   ];
 
   for (const m of milestones) {
@@ -874,8 +884,8 @@ const CAM_PRESETS = {
   top: { pos: [0, 152, 0.01], target: [0, 0, 0] },
   coils: { pos: [17.25 - Z_CENTER - 4, 14, 34], target: [17.25 - Z_CENTER, 0, 0] },
   stop: { pos: [39.0 - Z_CENTER - 4, 15, 28], target: [39.0 - Z_CENTER, 2, 0] },
-  unified: { pos: [65.5 - Z_CENTER - 6, 22, 46], target: [65.5 - Z_CENTER, 0, 0] },
-  esp32: { pos: [73.0 - Z_CENTER - 4, 24, 34], target: [73.0 - Z_CENTER, 2, 0] },
+  unified: { pos: [68.5 - Z_CENTER - 6, 22, 46], target: [68.5 - Z_CENTER, 0, 0] },
+  esp32: { pos: [76.5 - Z_CENTER - 4, 24, 34], target: [76.5 - Z_CENTER, 2, 0] },
   reset: { pos: [16, 40, 144], target: [0, 0, 0] },
 };
 

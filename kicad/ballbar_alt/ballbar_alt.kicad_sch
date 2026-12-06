@@ -6715,19 +6715,26 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:AP2112K-3.3"
+		(symbol "Regulator_Linear:TLV75733PDRV"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -5.08 5.715 0)
+				(at -3.81 5.715 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
-			(property "Value" "AP2112K-3.3"
+			(property "Value" "TLV75733PDRV"
 				(at 0 5.715 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6738,7 +6745,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
 				(at 0 8.255 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6746,11 +6753,12 @@
 				(effects
 					(font
 						(size 1.27 1.27)
+						(italic yes)
 					)
 				)
 			)
-			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
-				(at 0 2.54 0)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv757p.pdf"
+				(at 0 1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -6760,7 +6768,7 @@
 					)
 				)
 			)
-			(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+			(property "Description" "1A Low IQ Small Size Low Dropout Voltage Regulator, Fixed Output 3.3V, WSON6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6771,7 +6779,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "linear regulator ldo fixed positive"
+			(property "ki_keywords" "LDO Regulator Fixed Positive"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6782,7 +6790,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23?5*"
+			(property "ki_fp_filters" "WSON*1EP*2x2mm*P0.65mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6793,16 +6801,7 @@
 					)
 				)
 			)
-			(embedded_fonts no)
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(symbol "AP2112K-3.3_0_1"
+			(symbol "TLV75733PDRV_0_1"
 				(rectangle
 					(start -5.08 4.445)
 					(end 5.08 -5.08)
@@ -6815,11 +6814,11 @@
 					)
 				)
 			)
-			(symbol "AP2112K-3.3_1_1"
-				(pin power_in line
-					(at -7.62 2.54 0)
+			(symbol "TLV75733PDRV_1_1"
+				(pin power_out line
+					(at 7.62 2.54 180)
 					(length 2.54)
-					(name "VIN"
+					(name "OUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6827,42 +6826,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6881,6 +6844,42 @@
 							)
 						)
 					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
 					(number "4"
 						(effects
 							(font
@@ -6889,10 +6888,11 @@
 						)
 					)
 				)
-				(pin power_out line
-					(at 7.62 2.54 180)
+				(pin no_connect line
+					(at 5.08 -2.54 180)
 					(length 2.54)
-					(name "VOUT"
+					(hide yes)
+					(name "NC"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6907,7 +6907,45 @@
 						)
 					)
 				)
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
+			(embedded_fonts no)
 		)
 	)
 	(no_connect
@@ -7049,6 +7087,10 @@
 	(no_connect
 		(at 289.56 48.26)
 		(uuid "85889ab4-8de6-43b7-a421-febcb581fb9c")
+	)
+	(no_connect
+		(at 251.46 177.8)
+		(uuid "91c281da-ec0f-4608-be37-fb247eb05cfb")
 	)
 	(label "VBUS"
 		(at 66.04 48.26 0)
@@ -9177,16 +9219,6 @@
 		)
 		(uuid "881cc92c-1348-4395-8c0f-115d057b3511")
 	)
-	(label "ANT_MATCH"
-		(at 251.46 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0655082a-55f2-4f9f-af6d-3ea758d22b70")
-	)
 	(label "GND"
 		(at 251.46 180.34 180)
 		(effects
@@ -9196,26 +9228,6 @@
 			(justify right bottom)
 		)
 		(uuid "2c8d5356-7af0-4504-a938-f3affc35c40f")
-	)
-	(label "ANT_MATCH"
-		(at 256.54 189.23 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0b0c6cfb-31ae-4318-b49f-afcebdd57f18")
-	)
-	(label "GND"
-		(at 256.54 196.85 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5b4ae00f-9ffd-4b8a-bec7-9ac78dce23ae")
 	)
 	(label "VBUS"
 		(at 82.55 77.47 90)
@@ -9438,7 +9450,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2827654"
+		(property "LCSC" "C7519"
 			(at 82.55 63.5 0)
 			(hide yes)
 			(effects
@@ -9874,7 +9886,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "1uF"
 			(at 132.715 76.2 0)
 			(effects
 				(font
@@ -9910,7 +9922,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C52923"
 			(at 132.08 73.66 0)
 			(hide yes)
 			(effects
@@ -9919,7 +9931,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05A475MP5NRNC"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 132.08 73.66 0)
 			(hide yes)
 			(effects
@@ -10077,7 +10089,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF2002TCE"
 			(at 144.78 73.66 0)
 			(hide yes)
 			(effects
@@ -10266,7 +10278,7 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 175.26 55.88 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "1999a122-5754-45ff-8fcb-f2bf4e6a0c0c")
@@ -10514,7 +10526,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "1k"
 			(at 177.8 76.2 90)
 			(effects
 				(font
@@ -10549,7 +10561,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25879"
+		(property "LCSC" "C11702"
 			(at 177.8 76.2 0)
 			(hide yes)
 			(effects
@@ -10558,7 +10570,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1001TCE"
 			(at 177.8 76.2 0)
 			(hide yes)
 			(effects
@@ -10593,7 +10605,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "10uF"
 			(at 211.455 76.2 0)
 			(effects
 				(font
@@ -10602,7 +10614,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(effects
@@ -10629,7 +10641,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C19702"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(effects
@@ -10978,7 +10990,7 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 40.64 144.78 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "3ea6adeb-1c25-4186-9c6b-51909ca8f710")
@@ -11136,7 +11148,7 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 40.64 165.1 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "2cb7ce3c-9cf7-4814-9ebc-4cf71b2e6ff1")
@@ -11782,7 +11794,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "100k 1%"
 			(at 121.92 170.18 90)
 			(effects
 				(font
@@ -11826,7 +11838,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "0402WGF1003TCE"
 			(at 121.92 170.18 0)
 			(hide yes)
 			(effects
@@ -11868,7 +11880,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP4x4mm_ThermalVias"
+		(property "Footprint" "ballbar_alt:QFN-56-1EP_7x7mm_P0.4mm_EP5.5x5.5mm_ESP32S3FH4R2"
 			(at 195.58 165.1 0)
 			(hide yes)
 			(effects
@@ -12777,7 +12789,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1001TCE"
+		(property "MPN" "0402WGF2200TCE"
 			(at 144.78 193.04 0)
 			(hide yes)
 			(effects
@@ -13048,7 +13060,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG180J500NT"
+		(property "MPN" "0402CG150J500NT"
 			(at 226.06 157.48 0)
 			(hide yes)
 			(effects
@@ -13128,7 +13140,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG180J500NT"
+		(property "MPN" "0402CG150J500NT"
 			(at 246.38 157.48 0)
 			(hide yes)
 			(effects
@@ -13228,9 +13240,9 @@
 		(lib_id "Device:C")
 		(at 226.06 190.5 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "27000e6d-4e3e-4de4-87a2-45ea9b0c37d7")
 		(property "Reference" "C21"
 			(at 226.695 187.96 0)
@@ -13308,9 +13320,9 @@
 		(lib_id "Device:C")
 		(at 243.84 190.5 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "97012bdd-76c0-4c34-bf5c-da3abbdb225a")
 		(property "Reference" "C22"
 			(at 244.475 187.96 0)
@@ -13546,7 +13558,7 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 292.1 76.2 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "8eb0e669-5473-4e5c-9cde-f15387e9b3d0")
@@ -13782,7 +13794,7 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 292.1 101.6 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "20192677-da7c-420f-84ba-a42efa098d0c")
@@ -13952,7 +13964,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "470k 1%"
 			(at 279.4 127 90)
 			(effects
 				(font
@@ -13987,7 +13999,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C137976"
 			(at 279.4 127 0)
 			(hide yes)
 			(effects
@@ -13996,7 +14008,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "RC0402FR-07470KL"
 			(at 279.4 127 0)
 			(hide yes)
 			(effects
@@ -14030,7 +14042,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "470k 1%"
 			(at 279.4 139.7 90)
 			(effects
 				(font
@@ -14065,7 +14077,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C137976"
 			(at 279.4 139.7 0)
 			(hide yes)
 			(effects
@@ -14074,7 +14086,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "RC0402FR-07470KL"
 			(at 279.4 139.7 0)
 			(hide yes)
 			(effects
@@ -14469,7 +14481,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3019122"
+		(property "LCSC" "C28927"
 			(at 279.4 53.34 0)
 			(hide yes)
 			(effects
@@ -14478,7 +14490,7 @@
 				)
 			)
 		)
-		(property "MPN" "TMP112AIDRLR(UMW)"
+		(property "MPN" "TMP112AIDRLR"
 			(at 279.4 53.34 0)
 			(hide yes)
 			(effects
@@ -14638,6 +14650,15 @@
 				)
 			)
 		)
+		(property "MPN" "AO3401A"
+			(at 91.44 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(instances
 			(project "ballbar_alt"
 				(path "/ca8c0908-75d1-445e-b5d1-df2f782fefeb"
@@ -14663,7 +14684,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "100k 1%"
 			(at 106.68 190.5 90)
 			(effects
 				(font
@@ -14699,6 +14720,15 @@
 			)
 		)
 		(property "LCSC" "C25741"
+			(at 106.68 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
 			(at 106.68 190.5 0)
 			(hide yes)
 			(effects
@@ -14776,6 +14806,15 @@
 				)
 			)
 		)
+		(property "MPN" "0402WGF220JTCE"
+			(at 76.2 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(instances
 			(project "ballbar_alt"
 				(path "/ca8c0908-75d1-445e-b5d1-df2f782fefeb"
@@ -14845,90 +14884,19 @@
 				)
 			)
 		)
+		(property "MPN" "RFECA3216060A1T"
+			(at 256.54 177.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(instances
 			(project "ballbar_alt"
 				(path "/ca8c0908-75d1-445e-b5d1-df2f782fefeb"
 					(reference "ANT1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 256.54 193.04 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "43e9057e-7a5f-4ac4-a7d9-dc32df021895")
-		(property "Reference" "C28"
-			(at 257.175 190.5 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DNP"
-			(at 257.175 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 256.54 193.04 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 193.04 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 256.54 193.04 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" "true"
-			(at 256.54 193.04 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "DNP_0402"
-			(at 256.54 193.04 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "ballbar_alt"
-				(path "/ca8c0908-75d1-445e-b5d1-df2f782fefeb"
-					(reference "C28")
 					(unit 1)
 				)
 			)
@@ -14988,6 +14956,15 @@
 			)
 		)
 		(property "LCSC" "C1525"
+			(at 82.55 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 82.55 81.28 0)
 			(hide yes)
 			(effects
@@ -15065,6 +15042,15 @@
 				)
 			)
 		)
+		(property "MPN" "0402WGF4702TCE"
+			(at 127 27.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(instances
 			(project "ballbar_alt"
 				(path "/ca8c0908-75d1-445e-b5d1-df2f782fefeb"
@@ -15078,7 +15064,7 @@
 		(lib_id "Connector:TestPoint")
 		(at 279.4 157.48 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "67bdd2d6-187d-4532-bfdf-1cf63370ff51")
@@ -15147,7 +15133,7 @@
 		(lib_id "Connector:TestPoint")
 		(at 279.4 167.64 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "0ab24385-a10d-4b5c-aed4-8ac131c0cdb1")
@@ -15216,7 +15202,7 @@
 		(lib_id "Connector:TestPoint")
 		(at 279.4 177.8 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "32f3144d-8e35-4abe-b0e4-6003ab372c6a")
@@ -15285,7 +15271,7 @@
 		(lib_id "Connector:TestPoint")
 		(at 279.4 187.96 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "0b13854a-72c6-488e-9e44-1257a10ba908")
@@ -15354,7 +15340,7 @@
 		(lib_id "Mechanical:Fiducial")
 		(at 40.64 40.64 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "7682f8d3-79c2-46e4-bcbc-679653158d7f")
@@ -15423,7 +15409,7 @@
 		(lib_id "Mechanical:Fiducial")
 		(at 40.64 48.26 0)
 		(unit 1)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "375a1499-9891-4891-b512-fa2ff874113d")
@@ -15550,7 +15536,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:AP2112K-3.3")
+		(lib_id "Regulator_Linear:TLV75733PDRV")
 		(at 223.52 55.88 0)
 		(unit 1)
 		(in_bom yes)
@@ -15566,7 +15552,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AP2112K-3.3TRG1"
+		(property "Value" "TLV75733PDRVR"
 			(at 223.52 50.165 0)
 			(effects
 				(font
@@ -15575,7 +15561,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias"
 			(at 223.52 55.88 0)
 			(hide yes)
 			(effects
@@ -15584,7 +15570,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv757p.pdf"
 			(at 223.52 55.88 0)
 			(hide yes)
 			(effects
@@ -15593,7 +15579,7 @@
 				)
 			)
 		)
-		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+		(property "Description" "1A Low IQ Small Size Low Dropout Voltage Regulator, Fixed Output 3.3V, WSON6"
 			(at 223.52 55.88 0)
 			(hide yes)
 			(effects
@@ -15602,7 +15588,16 @@
 				)
 			)
 		)
-		(property "LCSC" "C51118"
+		(property "LCSC" "C2868428"
+			(at 223.52 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV75733PDRVR"
 			(at 223.52 55.88 0)
 			(hide yes)
 			(effects

@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Parametric 3D CAD generator for the 111.30 mm Straddle-Bearing LDC1612 + ESP32-S3 Ballbar.
+"""Parametric 3D CAD generator for the 124.30 mm Straddle-Bearing LDC1612 + ESP32-S3 Ballbar.
 
 Generates:
   - models/ldc1612_sensor_assembly.glb  (full PBR glTF 2.0 binary assembly, 1 unit = 1 mm)
   - models/ballbar_alt_pcb.glb          (actual KiCad 3D PCB + populated STEP components)
   - models/parts/*.stl                  (watertight binary STLs in exact mm, Z-up)
 
-Design specification (111.30 mm nominal ball-center-to-ball-center telescoping ballbar):
-  - Tooling balls: Ø12.70 mm (1/2") chrome steel at z = -14.50 mm and z = +96.80 mm
+Design specification (124.30 mm nominal ball-center-to-ball-center telescoping ballbar):
+  - Tooling balls: Ø12.70 mm (1/2") chrome steel at z = -14.50 mm and z = +109.80 mm
   - Outer carbon fiber tube: 16.0 mm OD x 14.0 mm ID, z = -1.5 .. 55.5 mm
-  - RF-transparent rear radome: G10 fiberglass 16.0 OD x 14.0 ID, z = 55.5 .. 88.5 mm
+  - RF-transparent rear radome: G10 fiberglass 16.0 OD x 14.0 ID, z = 55.5 .. 101.5 mm (+7.0 mm RF spacer behind ANT1)
   - Straddle polymer bushings: front (z=0..6 mm) & rear slotted (z=28.5..42.8 mm, 28.5 mm span)
   - Moving rod: 6.0 mm ZrO2 ceramic + 8.0x6.0x12.0 mm C110 copper target sleeve
   - Mechanical stops: +/-1.75 mm (3.50 mm travel) with O-ring cushions & M2 anti-rotation pin
   - Dual coaxial coils: 2 x 27 turns (54 turns) 30 AWG, 8.5 mm bays, 2.5 mm divider, 0.5 mm ferrite shield
-  - Unified PCB: 12.0 x 1.0 x 44.0 mm (z = 43.5 .. 87.5 mm) with LDC1612DNTR, 40 MHz osc,
-    LR4054A-T LiPo charger + 3.3V LDO, top flush USB-C port (z=63.0), SW1 button (z=71.85),
-    ESP32-S3FH4R2, TMP112AIDRLR, LED (z=85.75), and 2.4 GHz chip antenna (z=86.05)
-  - Battery: 501025 3.7V 100 mAh LiPo pouch (5.0 x 10.0 x 25.0 mm) stacked directly under unified PCB
+  - Unified PCB: 12.0 x 1.0 x 50.0 mm (z = 43.5 .. 93.5 mm) with LDC1612DNTR, 40 MHz osc,
+    LR4054A-T LiPo charger + TLV75733PDRVR WSON-6 LDO, top flush USB-C port (z=63.0),
+    ESP32-S3FH4R2 (z=76.65), SW1 button (z=90.00), TMP112AIDRLR (z=53.39), and 2.4 GHz chip antenna (z=90.00)
+  - Battery: protected 401035 3.7V LiPo pouch (4.0 x 10.0 x 35.0 mm) + 0.35 mm rigid G10 insulator shield
 """
 
 from __future__ import annotations
@@ -44,12 +44,18 @@ PARAMS = {
     "tube_z1": 55.5,
 
     "radome_z0": 55.5,
-    "radome_z1": 88.5,
-    "radome_collar_z0": 53.0,
-    "radome_collar_r_in": 6.60,
-    "usbc_slot_z0": 58.3,
-    "usbc_slot_z1": 67.7,
-    "usbc_slot_w": 3.6,
+    "radome_z1": 101.5,
+    "radome_collar_z0": 52.5,
+    "radome_collar_r_in": 7.00,
+    "radome_collar_r_out": 7.48,
+    "cf_step_r_in": 7.50,
+    "usbc_slot_z0": 55.5,
+    "usbc_slot_z1": 67.9,
+    "usbc_slot_w": 3.80,
+    "sw1_slot_z0": 88.70,
+    "sw1_slot_z1": 91.30,
+    "sw1_slot_x0": -3.05,
+    "sw1_slot_x1": -0.45,
 
     "front_cap_z0": -2.5,
     "front_cap_z1": 0.0,
@@ -65,14 +71,14 @@ PARAMS = {
     "front_bush_z0": 0.0,
     "front_bush_z1": 6.0,
     "bush_od": 13.95,
-    "bush_id": 6.0,
+    "bush_id": 6.04,
 
     "rear_bush_z0": 28.5,
     "rear_bush_journal_z1": 34.5,
     "rear_bush_z1": 42.8,
     "rear_bush_chamber_id": 10.5,
-    "slot_z0": 36.25,
-    "slot_z1": 41.75,
+    "slot_z0": 35.85,
+    "slot_z1": 42.15,
     "slot_w": 2.10,
 
     "rear_oring_z0": 34.5,
@@ -80,7 +86,7 @@ PARAMS = {
 
     "ball_d": 12.70,
     "front_ball_z": -14.50,
-    "rear_ball_z": 96.80,
+    "rear_ball_z": 109.80,
 
     "rod_od": 6.0,
     "rod_z0": -9.00,
@@ -97,7 +103,7 @@ PARAMS = {
     "pin_z": 39.00,
     "pin_d": 2.0,
     "pin_y0": 3.2,
-    "pin_y1": 6.85,
+    "pin_y1": 6.65,
 
     "cu_z0": 11.25,
     "cu_z1": 23.25,
@@ -131,29 +137,32 @@ PARAMS = {
     "pcb_y0": 1.20,
     "pcb_y1": 2.20,
     "pcb_z0": 43.5,
-    "pcb_z1": 87.5,
+    "pcb_z1": 93.5,
 
     "lipo_w": 10.0,
-    "lipo_h": 5.0,
-    "lipo_y0": -4.15,
-    "lipo_y1": 0.85,
-    "lipo_z0": 44.5,
-    "lipo_z1": 69.5,
+    "lipo_h": 4.0,
+    "lipo_y0": -4.25,
+    "lipo_y1": -0.25,
+    "lipo_z0": 44.0,
+    "lipo_z1": 79.0,
 
-    "tray_od": 13.90,
-    "tray_x_in": 5.05,
-    "tray_y_bed": -4.18,
-    "tray_z0": 44.5,
-    "tray_z1": 74.0,
+    "shield_y0": -0.15,
+    "shield_y1": 0.20,
 
-    "rear_cap_z0": 87.5,
-    "rear_cap_flange_z0": 88.5,
-    "rear_cap_flange_z1": 89.6,
-    "rear_cap_neck_z1": 92.3,
+    "tray_od": 13.88,
+    "tray_x_in": 5.10,
+    "tray_y_bed": -4.30,
+    "tray_z0": 44.0,
+    "tray_z1": 80.0,
+
+    "rear_cap_z0": 100.5,
+    "rear_cap_flange_z0": 101.5,
+    "rear_cap_flange_z1": 102.6,
+    "rear_cap_neck_z1": 105.3,
 
     "stroke_max": 1.75,
     "stroke_linear": 1.50,
-    "gltf_z_center": 41.15,
+    "gltf_z_center": 47.65,
 }
 
 
@@ -732,7 +741,9 @@ def build_cf_tube() -> MeshBuilder:
     mb = MeshBuilder("cf_tube")
     r_in = PARAMS["tube_id"] / 2.0   # 7.0
     r_out = PARAMS["tube_od"] / 2.0  # 8.0
-    add_annular_cylinder(mb, PARAMS["tube_z0"], PARAMS["tube_z1"], r_in, r_out, segs=64)
+    add_annular_cylinder(mb, PARAMS["tube_z0"], PARAMS["radome_collar_z0"], r_in, r_out, segs=64)
+    # Female half-lap bore step (z=52.5..55.5) receiving G10 radome spigot flush at Ø14.00 mm ID
+    add_annular_cylinder(mb, PARAMS["radome_collar_z0"], PARAMS["tube_z1"], PARAMS["cf_step_r_in"], r_out, segs=64)
     return mb
 
 
@@ -813,7 +824,7 @@ def add_sphere(mb: MeshBuilder, z_center: float, radius: float, segs: int = 48, 
 
 
 def build_front_ball() -> MeshBuilder:
-    """Ø12.70 mm (1/2 inch) Grade 25 chrome steel ballbar tooling sphere at z = -20.00."""
+    """Ø12.70 mm (1/2 inch) Grade 25 chrome steel ballbar tooling sphere at z = -14.50."""
     mb = MeshBuilder("front_ball")
     add_sphere(mb, PARAMS["front_ball_z"], PARAMS["ball_d"] / 2.0, segs=48, n_lat=24)
     return mb
@@ -961,16 +972,16 @@ def build_coil_0_leads() -> MeshBuilder:
     """Coil 0 twisted pair exiting center divider seam, routing OUTSIDE ferrite & +X bushing groove to PCB J1."""
     mb = MeshBuilder("coil_0_leads")
     r_out_ferrite = PARAMS["ferrite_od"] / 2.0 + 0.22  # 6.47 mm
-    y_pad = PARAMS["pcb_y1"] + 0.15
+    y_pad = PARAMS["pcb_y1"] + 0.30  # 2.50 mm keeps both 0.14 mm twisted strands >= 2.22 mm above PCB_y1
     path = [
         (0.0, 5.45, 17.25),          # emerge from Coil 0 center divider notch
         (0.0, r_out_ferrite, 17.5),  # exit through ferrite butt seam
-        (0.0, r_out_ferrite, 25.5),  # taped flat outside ferrite across Coil 1
-        (4.5, 4.6, 26.8),            # step around to +X rear flange notch (clear of +Y pin slot)
-        (6.45, 0.0, 27.6),           # enter rear flange +X notch
+        (0.0, r_out_ferrite, 27.05), # clear ferrite rear end (z<=26.9)
+        (4.6, 4.6, 27.15),           # step around to +X rear flange notch (clear of +Y pin slot)
+        (6.45, 0.0, 27.4),           # enter rear flange +X notch
         (6.45, 0.0, 42.8),           # run straight along rear_bushing +X groove
-        (5.2, 2.0, 43.9),            # rise to PCB J1 top-side pads
-        (4.0, y_pad, 45.0),
+        (6.20, 2.52, 43.35),         # step above PCB top surface clear of pcb_z0=43.5 & CF ID=7.0
+        (4.0, y_pad, 44.7),          # terminate cleanly onto J1 F.Cu pads
     ]
     add_twisted_pair(mb, path, wire_r=0.14, twist_pitch=2.8, segs_ring=8)
     return mb
@@ -979,20 +990,22 @@ def build_coil_0_leads() -> MeshBuilder:
 def build_coil_1_leads() -> MeshBuilder:
     """Coil 1 twisted pair exiting rear flange bottom -Y notch along rear_bushing groove to PCB J2."""
     mb = MeshBuilder("coil_1_leads")
-    y_pad = PARAMS["pcb_y1"] + 0.15
+    y_pad = PARAMS["pcb_y1"] + 0.30
     path = [
-        (0.0, -5.45, 26.8),   # emerge from Coil 1 rear bay
-        (0.0, -6.45, 27.6),   # pass through rear flange -Y notch
-        (0.0, -6.45, 42.8),   # run straight along rear_bushing -Y groove
-        (-5.5, -2.5, 43.9),   # tuck beside tray edge up to unified PCB J2 pads
-        (-4.0, y_pad, 45.0),
+        (0.0, -5.45, 26.8),          # emerge from Coil 1 rear bay
+        (0.0, -6.45, 27.3),          # pass through rear flange -Y notch
+        (0.0, -6.45, 42.8),          # run straight along rear_bushing -Y groove
+        (-4.6, -4.6, 43.0),          # sweep around -X perimeter ahead of tray_z0=44.0
+        (-6.20, 0.0, 43.2),          # clear left edge of pcb_unified (x=-6.0)
+        (-6.20, 2.52, 43.35),        # rise above PCB top surface ahead of pcb_z0=43.5
+        (-4.0, y_pad, 44.7),         # terminate cleanly onto J2 F.Cu pads
     ]
     add_twisted_pair(mb, path, wire_r=0.14, twist_pitch=2.5, segs_ring=8)
     return mb
 
 
 def build_pcb_unified() -> MeshBuilder:
-    """Unified FR-4 PCB slab (12.0 x 1.0 x 44.0 mm) used for STL assembly export."""
+    """Unified FR-4 PCB slab (12.0 x 1.0 x 50.0 mm) used for STL assembly export."""
     mb = MeshBuilder("pcb_unified")
     hw = PARAMS["pcb_w"] / 2.0
     add_box(mb, -hw, hw, PARAMS["pcb_y0"], PARAMS["pcb_y1"], PARAMS["pcb_z0"], PARAMS["pcb_z1"])
@@ -1016,11 +1029,11 @@ def build_pcb_oscillator() -> MeshBuilder:
 
 
 def build_pcb_sw1() -> MeshBuilder:
-    """TS-1187A-B-A-B tactile switch (5.1 x 5.1 x 1.50 mm) at SW1 (z=71.85, x=+2.95)."""
+    """TS-1187A-B-A-B tactile switch (5.1 x 5.1 x 1.50 mm) at SW1 (z=90.00, x=-1.75)."""
     mb = MeshBuilder("pcb_sw1")
     y0 = PARAMS["pcb_y1"]
-    add_box(mb, 0.40, 5.50, y0, y0 + 0.85, 69.30, 74.40)
-    add_radial_cylinder_y(mb, y0 + 0.85, y0 + 1.50, r_out=1.30, cx=2.95, cz=71.85, segs=28)
+    add_box(mb, -4.30, 0.80, y0, y0 + 0.85, 87.45, 92.55)
+    add_radial_cylinder_y(mb, y0 + 0.85, y0 + 1.50, r_out=1.30, cx=-1.75, cz=90.00, segs=28)
     return mb
 
 
@@ -1096,23 +1109,31 @@ def build_usb_c_tongue() -> MeshBuilder:
     return mb
 
 
-def build_battery_501025() -> MeshBuilder:
-    """501025 3.7V 100 mAh LiPo pouch (5.0 x 10.0 x 25.0 mm) stacked directly under unified PCB."""
-    mb = MeshBuilder("battery_501025")
+def build_battery_401035() -> MeshBuilder:
+    """Protected 401035 3.7V LiPo pouch (4.0 x 10.0 x 35.0 mm) inside Delrin tray."""
+    mb = MeshBuilder("battery_401035")
     hw = PARAMS["lipo_w"] / 2.0
     add_box(mb, -hw, hw, PARAMS["lipo_y0"], PARAMS["lipo_y1"], PARAMS["lipo_z0"], PARAMS["lipo_z1"])
     return mb
 
 
+def build_battery_shield() -> MeshBuilder:
+    """0.35 mm rigid G10 FR-4 puncture/insulation shield above 401035 LiPo cell."""
+    mb = MeshBuilder("battery_shield")
+    hw = PARAMS["lipo_w"] / 2.0
+    add_box(mb, -hw, hw, PARAMS["shield_y0"], PARAMS["shield_y1"], PARAMS["tray_z0"], PARAMS["tray_z1"])
+    return mb
+
+
 def build_battery_tray() -> MeshBuilder:
-    """Watertight Delrin U-shaped tray holding 501035 LiPo below and unified PCB rails on top."""
+    """Watertight Delrin U-shaped tray holding 401035 LiPo below and unified PCB rails on top."""
     mb = MeshBuilder("battery_tray")
     r_out = PARAMS["tray_od"] / 2.0   # 6.95
     x_in = PARAMS["tray_x_in"]        # 5.05
-    y_bed = PARAMS["tray_y_bed"]      # -4.18
+    y_bed = PARAMS["tray_y_bed"]      # -4.23
     y_top = PARAMS["pcb_y0"]          # +1.20
-    z0 = PARAMS["tray_z0"]            # 80.5
-    z1 = PARAMS["tray_z1"]            # 115.5
+    z0 = PARAMS["tray_z0"]            # 44.0
+    z1 = PARAMS["tray_z1"]            # 80.0
 
     theta_bed_l = math.pi + math.asin(abs(y_bed) / r_out)
     theta_bed_r = 2.0 * math.pi - math.asin(abs(y_bed) / r_out)
@@ -1146,21 +1167,31 @@ def build_battery_tray() -> MeshBuilder:
         pts_out.append((r_out * math.cos(ar), r_out * math.sin(ar)))
         pts_in.append((x_in, y_bed + t * (y_top - y_bed)))
 
+    # Monolithic U-cradle across z=44.0..80.0 (flush 7.00 mm bore needs no collar relief notch)
     add_ring_strip(mb, z0, z1, pts_in, pts_out, closed=False)
+    # Dual underside PCB support cross-ribs bracketing J3 pins (57.5..59.5 & 66.5..68.5)
+    add_box(mb, -x_in, x_in, PARAMS["shield_y1"], y_top, 57.5, 59.5)
+    add_box(mb, -x_in, x_in, PARAMS["shield_y1"], y_top, 66.5, 68.5)
     return mb
 
 
 def build_rf_radome_sleeve() -> MeshBuilder:
-    """2.4 GHz RF-transparent G10 fiberglass rear sleeve (z=53.0..88.5) with USB-C port cutout only."""
+    """2.4 GHz RF-transparent G10 fiberglass rear sleeve (z=52.5..101.5) with open-front USB-C slide-on slot & SW1 pinhole."""
     mb = MeshBuilder("rf_radome_sleeve")
     r_in = PARAMS["tube_id"] / 2.0   # 7.0
     r_out = PARAMS["tube_od"] / 2.0  # 8.0
 
-    # Stepped lap-joint collar bonding inside CF tube (z = 53.0 .. 55.5), r_in=6.60 clears U2/U4 @ 6.52mm
-    add_annular_cylinder(mb, PARAMS["radome_collar_z0"], PARAMS["radome_z0"], PARAMS["radome_collar_r_in"], 6.975, segs=64)
-    # Full ring before USB-C slot (55.5 .. 58.3)
-    add_annular_cylinder(mb, PARAMS["radome_z0"], PARAMS["usbc_slot_z0"], r_in, r_out, segs=64)
-    # Top (+Y) centered flush USB-C cutout (58.3 .. 67.7)
+    # Male half-lap spigot (z = 52.5..55.5) with open +Y USB-C slide-on slot (flush Ø14.00 mm ID)
+    add_c_arc_parallel_slot(
+        mb,
+        PARAMS["radome_collar_z0"],
+        PARAMS["radome_z0"],
+        PARAMS["radome_collar_r_in"],
+        PARAMS["radome_collar_r_out"],
+        [("+Y", PARAMS["usbc_slot_w"] / 2.0)],
+        segs=64,
+    )
+    # Open-front top (+Y) USB-C cutout continuing across 55.5..67.9 so sleeve slides cleanly over vertical J3
     add_c_arc_parallel_slot(
         mb,
         PARAMS["usbc_slot_z0"],
@@ -1170,8 +1201,21 @@ def build_rf_radome_sleeve() -> MeshBuilder:
         [("+Y", PARAMS["usbc_slot_w"] / 2.0)],
         segs=64,
     )
-    # Continuous solid rear ring from USB-C cutout to rear end cap (67.7 .. 88.5)
-    add_annular_cylinder(mb, PARAMS["usbc_slot_z1"], PARAMS["radome_z1"], r_in, r_out, segs=64)
+    # Continuous solid ring from USB-C cutout to SW1 boot-access pinhole (67.9 .. 88.7)
+    add_annular_cylinder(mb, PARAMS["usbc_slot_z1"], PARAMS["sw1_slot_z0"], r_in, r_out, segs=64)
+    # 2.6 x 2.6 mm SW1 boot-button pinhole over SW1 plunger (x=-1.75, z=90.00)
+    add_c_arc_top_x_slot(
+        mb,
+        PARAMS["sw1_slot_z0"],
+        PARAMS["sw1_slot_z1"],
+        r_in,
+        r_out,
+        PARAMS["sw1_slot_x0"],
+        PARAMS["sw1_slot_x1"],
+        segs=64,
+    )
+    # Continuous solid rear ring from SW1 pinhole to rear end cap (91.3 .. 101.5, +7 mm RF spacer)
+    add_annular_cylinder(mb, PARAMS["sw1_slot_z1"], PARAMS["radome_z1"], r_in, r_out, segs=64)
     return mb
 
 
@@ -1185,7 +1229,7 @@ def build_rear_end_cap() -> MeshBuilder:
 
 
 def build_rear_ball() -> MeshBuilder:
-    """Matching Ø12.70 mm (1/2 inch) Grade 25 chrome steel tooling sphere at z = +180.00."""
+    """Matching Ø12.70 mm (1/2 inch) Grade 25 chrome steel tooling sphere at z = +109.80 mm."""
     mb = MeshBuilder("rear_ball")
     add_sphere(mb, PARAMS["rear_ball_z"], PARAMS["ball_d"] / 2.0, segs=48, n_lat=24)
     return mb
@@ -1408,28 +1452,37 @@ def main() -> None:
     parts_dir = models_dir / "parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
 
-    # Geometric & ballbar clearance assertions (111.30 mm straddle-bearing ballbar)
-    assert abs((PARAMS["rear_ball_z"] - PARAMS["front_ball_z"]) - 111.30) < 1e-6, "Nominal ballbar span must be 111.30 mm"
+    # Geometric & ballbar clearance assertions (124.30 mm straddle-bearing ballbar)
+    assert abs((PARAMS["rear_ball_z"] - PARAMS["front_ball_z"]) - 124.30) < 1e-6, "Nominal ballbar span must be 124.30 mm"
     assert PARAMS["cu_od"] < PARAMS["bobbin_id"], "Copper sleeve must clear bobbin ID"
     assert PARAMS["kapton_od"] < PARAMS["ferrite_id"], "Kapton-wrapped coils must clear ferrite ID"
     assert PARAMS["ferrite_od"] < PARAMS["tube_id"], "Ferrite shield must clear CF tube ID"
-    assert PARAMS["pin_y1"] < PARAMS["tube_id"] / 2.0, "Anti-rotation pin must clear CF tube ID"
+    assert PARAMS["pin_y1"] <= PARAMS["tube_id"] / 2.0 - 0.30, "Anti-rotation pin must keep >= 0.30 mm radial clearance to CF tube ID"
+    assert PARAMS["bush_id"] > PARAMS["rod_od"] + 0.02, "Bushing ID must keep running clearance around Ø6.00 rod"
     pcb_top_r = math.hypot(PARAMS["pcb_w"] / 2.0, PARAMS["pcb_y1"])
     assert pcb_top_r < PARAMS["tube_id"] / 2.0, "Unified PCB top corners must clear 14.0 mm ID"
     lipo_bot_r = math.hypot(PARAMS["lipo_w"] / 2.0, PARAMS["lipo_y0"])
-    assert lipo_bot_r < PARAMS["tube_id"] / 2.0, "501025 LiPo bottom corners must clear 14.0 mm ID"
-    assert PARAMS["lipo_y1"] < PARAMS["pcb_y0"], "501025 LiPo must clear underside of unified PCB"
+    assert lipo_bot_r < PARAMS["tube_id"] / 2.0, "401035 LiPo bottom corners must clear 14.0 mm ID"
+    assert PARAMS["shield_y0"] >= PARAMS["lipo_y1"] + 0.05, "G10 battery shield must keep >= 0.05 mm clearance above 401035 LiPo"
+    assert PARAMS["pcb_y0"] - PARAMS["shield_y1"] >= 1.00 - 1e-6, "Battery shield must keep >= 1.00 mm gap under PCB B.Cu"
     tray_corner_r = math.hypot(PARAMS["tray_x_in"], PARAMS["tray_y_bed"])
     assert (PARAMS["tray_od"] / 2.0 - tray_corner_r) > 0.25, "Battery tray must keep > 0.25 mm corner wall"
+    assert PARAMS["radome_collar_r_in"] >= PARAMS["tube_id"] / 2.0 - 1e-6, "Radome spigot bore must remain flush >= 7.00 mm"
+    assert PARAMS["radome_collar_r_out"] < PARAMS["cf_step_r_in"], "Radome spigot OD must fit inside CF step bore"
+    assert PARAMS["usbc_slot_w"] >= 3.20 + 0.50, "USB-C slot width must provide >= 0.25 mm per side clearance"
+    assert PARAMS["usbc_slot_z1"] >= 67.47 + 0.30 and PARAMS["usbc_slot_z0"] <= PARAMS["radome_z0"], "Open-front USB-C slot must allow rear radome insertion over J3"
     assert math.hypot(1.60, 7.80) < PARAMS["tube_od"] / 2.0, "USB-C shell corners must stay flush inside 16.0 mm OD"
-    assert math.hypot(5.50, 3.70) < PARAMS["tube_id"] / 2.0, "SW1 switch must clear 14.0 mm radome ID"
-    assert 86.05 - PARAMS["tube_z1"] >= 15.0, "2.4 GHz antenna must stay >= 15 mm clear of CF tube"
-    assert 86.05 > PARAMS["lipo_z1"], "2.4 GHz antenna must stay clear of 501025 LiPo pouch"
+    assert math.hypot(4.30, PARAMS["pcb_y1"] + 0.85) < PARAMS["tube_id"] / 2.0, "SW1 switch must clear 14.0 mm radome ID"
+    assert 90.00 - PARAMS["tube_z1"] >= 15.0, "2.4 GHz antenna must stay >= 15 mm clear of CF tube"
+    assert 85.30 - PARAMS["lipo_z1"] >= 5.0, "401035 LiPo pouch must stay >= 5.0 mm clear of ANT1 RF keepout"
+    assert PARAMS["rear_cap_z0"] - 91.82 >= 7.0, "Metal rear cap must stay >= 7.0 mm clear of ANT1 radiating tip"
 
     # Axial travel assertions at +/- 1.75 mm hard stops
     s_max = PARAMS["stroke_max"]
     assert PARAMS["collar_z0"] - s_max >= PARAMS["rear_oring_z1"] - 1e-6, "Pull-out stop hits rear O-ring"
     assert PARAMS["collar_z1"] + s_max <= PARAMS["rear_bush_z1"] + 0.05, "Collar stays inside stop chamber"
+    assert PARAMS["pin_z"] - s_max - PARAMS["pin_d"] / 2.0 >= PARAMS["slot_z0"] + 0.30, "Pin must keep >= 0.30 mm front slot margin at max retraction"
+    assert PARAMS["pin_z"] + s_max + PARAMS["pin_d"] / 2.0 <= PARAMS["slot_z1"] - 0.30, "Pin must keep >= 0.30 mm rear slot margin at max extension"
     assert PARAMS["rod_z1"] + s_max < PARAMS["pcb_z0"], "Rod rear end must clear unified PCB"
     assert PARAMS["cu_z0"] - s_max > PARAMS["coil0_z0"], "Cu sleeve stays inside Coil 0"
     assert PARAMS["cu_z1"] + s_max < PARAMS["coil1_z1"], "Cu sleeve stays inside Coil 1"
@@ -1471,8 +1524,23 @@ def main() -> None:
     usb_c_port = build_usb_c_port()
     usb_c_tongue = build_usb_c_tongue()
 
-    battery_501025 = build_battery_501025()
+    battery_401035 = build_battery_401035()
+    battery_shield = build_battery_shield()
     battery_tray = build_battery_tray()
+
+    for inner_mesh in (battery_tray, battery_401035, battery_shield, pcb_unified):
+        for vx, vy, vz in inner_mesh.positions:
+            assert math.hypot(vx, vy) < PARAMS["tube_id"] / 2.0, (
+                f"{inner_mesh.name} vertex ({vx:.3f},{vy:.3f},{vz:.3f}) exceeds 14.0 mm bore ID"
+            )
+    for lead_mesh in (coil_0_leads, coil_1_leads):
+        for vx, vy, vz in lead_mesh.positions:
+            assert not (-5.95 < vx < 5.95 and 1.22 < vy < 2.18 and 43.55 < vz < 93.45), (
+                f"{lead_mesh.name} penetrates PCB interior at ({vx:.3f},{vy:.3f},{vz:.3f})"
+            )
+            assert not (vz > 44.05 and vy < 1.15), (
+                f"{lead_mesh.name} penetrates battery_tray zone at ({vx:.3f},{vy:.3f},{vz:.3f})"
+            )
 
     rear_end_cap = build_rear_end_cap()
     rear_ball = build_rear_ball()
@@ -1503,7 +1571,7 @@ def main() -> None:
         front_ball, front_ball_stem, ceramic_rod, delrin_stop_collar, anti_rotation_pin, copper_sleeve,
         coil_bobbin, coil_0, coil_1, ferrite_shield, coil_0_leads, coil_1_leads,
         pcb_unified, pcb_ldc1612, pcb_oscillator, pcb_sw1, usb_c_port, usb_c_tongue,
-        battery_501025, battery_tray,
+        battery_401035, battery_shield, battery_tray,
         rear_end_cap, rear_ball,
     ]
     for m in all_parts_for_stl:
@@ -1570,7 +1638,8 @@ def main() -> None:
         ("ferrite_shield", ferrite_shield, 12),
         ("coil_0_leads", coil_0_leads, 10),
         ("coil_1_leads", coil_1_leads, 10),
-        ("battery_501025", battery_501025, 18),
+        ("battery_401035", battery_401035, 18),
+        ("battery_shield", battery_shield, 17),
         ("battery_tray", battery_tray, 4),
         ("rear_end_cap", rear_end_cap, 3),
         ("rear_ball", rear_ball, 19),
